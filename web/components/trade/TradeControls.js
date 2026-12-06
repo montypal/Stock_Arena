@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import SubmitButton from '../layout/SubmitButton';
+import Glass from '../liquid-glass/Glass';
 import { money, shareCount } from '../../lib/utils/format';
 
 // Whole shares only, so the count is a plain integer everywhere here.
@@ -71,14 +72,9 @@ export default function TradeControls({ action, symbol, price, cash, maxShares, 
           >
             +
           </button>
-          <button
-            type="button"
-            className="btn small outline trade-max"
-            disabled={affordable < 1 || n === affordable}
-            onClick={() => setN(affordable)}
-          >
+          <Glass as="button" type="button" className="btn small outline trade-max" disabled={affordable < 1 || n === affordable} onClick={() => setN(affordable)}>
             Max
-          </button>
+          </Glass>
         </span>
         {hint ? <small>{hint}</small> : null}
       </div>

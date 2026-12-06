@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { money, shareCount, signedMoney, tone } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // The stocks in the player's current league, each linking to its trade
 // screen, with market value and gain against what the player paid.
@@ -14,13 +15,13 @@ export default function HoldingsCard({ rows, tradingOpen, tier }) {
   const qs = tier ? `?tier=${tier}` : '';
 
   return (
-    <section className="card" aria-labelledby="home-holdings-title">
+    <Glass as="section" className="card" aria-labelledby="home-holdings-title">
       <div className="card-head">
         <h2 id="home-holdings-title">Your stocks</h2>
         {tradingOpen ? (
-          <Link href={`/trade${qs}`} className="btn small outline">
+          <Glass as={Link} href={`/trade${qs}`} className="btn small outline">
             Trade
-          </Link>
+          </Glass>
         ) : null}
       </div>
 
@@ -30,9 +31,9 @@ export default function HoldingsCard({ rows, tradingOpen, tier }) {
             {tradingOpen ? 'Nothing yet. Pick any stocks you like — buy as much as you can afford.' : 'No stocks held.'}
           </p>
           {tradingOpen ? (
-            <Link href={`/trade${qs}`} className="btn primary block">
+            <Glass as={Link} href={`/trade${qs}`} className="btn primary block" tintColor="#2ee06f" tint={0.72}>
               Buy your first stock
-            </Link>
+            </Glass>
           ) : null}
         </>
       ) : (
@@ -59,6 +60,6 @@ export default function HoldingsCard({ rows, tradingOpen, tier }) {
           })}
         </ul>
       )}
-    </section>
+    </Glass>
   );
 }

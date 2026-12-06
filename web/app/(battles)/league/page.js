@@ -19,6 +19,7 @@ import StandingCard from '../../../components/battle/StandingCard';
 import TierCards from '../../../components/battle/TierCards';
 import LeagueBoard from '../../../components/battle/LeagueBoard';
 import Icon from '../../../components/layout/icons';
+import Glass from '../../../components/liquid-glass/Glass';
 
 export default async function LeaguePage({ searchParams }) {
   const sp = await searchParams;
@@ -54,7 +55,7 @@ export default async function LeaguePage({ searchParams }) {
       <BattlesHead />
       <Flash sp={sp} />
       {showSwitcher ? (
-        <div className="card" style={{ marginBottom: 16 }}>
+        <Glass as="div" className="card" style={{ marginBottom: 16 }}>
           <p className="eyebrow" style={{ marginBottom: 8 }}>
             Your leagues this week
           </p>
@@ -73,7 +74,7 @@ export default async function LeaguePage({ searchParams }) {
               );
             })}
           </div>
-        </div>
+        </Glass>
       ) : null}
       <Suspense
         fallback={
@@ -125,15 +126,15 @@ async function LeagueDetail({ entry, remaining, ws, live }) {
             </p>
           ) : null}
           {entry.trading_open ? (
-            <Link href={`/trade?tier=${entry.tier}`} className="btn primary block">
+            <Glass as={Link} href={`/trade?tier=${entry.tier}`} className="btn primary block" tintColor="#2ee06f" tint={0.72}>
               <Icon name="chart" size={20} strokeWidth={2.2} />
               Trade
-            </Link>
+            </Glass>
           ) : null}
-          <Link href={`/daily?tier=${entry.tier}`} className="btn outline block">
+          <Glass as={Link} href={`/daily?tier=${entry.tier}`} className="btn outline block">
             <Icon name="trophy" size={20} strokeWidth={2.2} />
             This week&apos;s achievements
-          </Link>
+          </Glass>
         </div>
         <LeagueBoard board={board} entry={entry} canStillFill={true} />
       </div>

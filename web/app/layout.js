@@ -33,6 +33,10 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className={user ? 'signed-in' : undefined}>
+        {/* The glass refracts what it can paint from real elements; these two
+            carry the animated mesh that used to be body::before/::after. */}
+        <div className="mesh-a" aria-hidden="true" />
+        <div className="mesh-b" aria-hidden="true" />
         <AppHeader coins={user ? user.coins : null} />
         <div className="app">{children}</div>
         {user ? <NavBar /> : null}

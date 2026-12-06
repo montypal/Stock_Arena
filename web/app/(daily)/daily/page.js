@@ -7,6 +7,7 @@ import { first, money, weekRange } from '../../../lib/utils/format';
 import { PageHead, ProgressBar } from '../../../components/layout/ui';
 import Icon from '../../../components/layout/icons';
 import AchievementCard from '../../../components/rewards/AchievementCard';
+import Glass from '../../../components/liquid-glass/Glass';
 
 // Awards are the same share of starting cash in every league, so a player who
 // hasn't joined yet sees the board priced in the smallest one.
@@ -51,7 +52,7 @@ export default async function DailyPage({ searchParams }) {
       />
 
       {entries.length > 1 ? (
-        <nav
+        <Glass as="nav"
           className="card acct-tierpick"
           aria-label={current ? 'Your leagues this week' : 'Your leagues last week'}
         >
@@ -71,11 +72,11 @@ export default async function DailyPage({ searchParams }) {
               );
             })}
           </div>
-        </nav>
+        </Glass>
       ) : null}
 
       {entry ? (
-        <section className="hero-card acct-board-sum rim-accent">
+        <Glass as="section" className="hero-card acct-board-sum rim-accent">
           <p className="eyebrow">{current ? 'Earned this week' : 'Earned last week'}</p>
           <p className="big-number">{money(totals.value)}</p>
           <p className="caption">League cash, paid straight into your {label} balance</p>
@@ -88,9 +89,9 @@ export default async function DailyPage({ searchParams }) {
               {totals.count} of {totals.of} done
             </p>
           </div>
-        </section>
+        </Glass>
       ) : (
-        <section className="card">
+        <Glass as="section" className="card">
           <div className="card-head">
             <h2>Preview</h2>
             <span className="pill">Not in a league</span>
@@ -99,11 +100,11 @@ export default async function DailyPage({ searchParams }) {
             The awards below are 1K-league amounts. Every award is the same share of your
             starting cash, so the 10K league pays ten times these and the 100K a hundred times.
           </p>
-          <Link href="/league" className="btn primary block">
+          <Glass as={Link} href="/league" className="btn primary block" tintColor="#2ee06f" tint={0.72}>
             <Icon name="battles" size={20} strokeWidth={2.2} />
             Join a league
-          </Link>
-        </section>
+          </Glass>
+        </Glass>
       )}
 
       <section className="acct-board-sec" aria-labelledby="daily-board-title">

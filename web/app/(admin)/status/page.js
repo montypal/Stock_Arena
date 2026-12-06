@@ -4,6 +4,7 @@
 
 import { query } from '../../../lib/db';
 import { PageHead } from '../../../components/layout/ui';
+import Glass from '../../../components/liquid-glass/Glass';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,7 +64,7 @@ export default async function Page() {
       <Status state={state} count={rows.length} message={message} />
 
       {rows.length > 0 && (
-        <section className="card acct-prices-card">
+        <Glass as="section" className="card acct-prices-card">
           <div className="card-head">
             <h2>Cached prices</h2>
           </div>
@@ -90,7 +91,7 @@ export default async function Page() {
               </li>
             ))}
           </ul>
-        </section>
+        </Glass>
       )}
 
       <p className="fineprint">

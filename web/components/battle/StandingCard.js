@@ -1,6 +1,7 @@
 import { ProgressBar } from '../layout/ui';
 import { marketOpen, tierInfo } from '../../lib/trading/game';
 import { money, ordinal, pct, progress, signedMoney, timeUntil, tone, weekLabel } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // The player's league this week: portfolio value, profit, place in the room,
 // and how far through the trading week we are. Shared by Home and Battles.
@@ -27,7 +28,7 @@ export default function StandingCard({ entry, summary, place, total }) {
   }
 
   return (
-    <section className="hero-card standing">
+    <Glass as="section" className="hero-card standing">
       <div className="hero-top">
         <p className="eyebrow">
           {live ? <span className="live-dot" aria-hidden="true" /> : null}
@@ -64,6 +65,6 @@ export default function StandingCard({ entry, summary, place, total }) {
           <dd>{weekLabel(entry.week_start)}</dd>
         </div>
       </dl>
-    </section>
+    </Glass>
   );
 }

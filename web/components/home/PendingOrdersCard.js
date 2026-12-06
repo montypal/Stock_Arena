@@ -2,6 +2,7 @@ import SubmitButton from '../layout/SubmitButton';
 import { cancel } from '../../lib/actions';
 import { marketOpen } from '../../lib/trading/game';
 import { money, timeET } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // Orders waiting for the worker to fill them, each with a Cancel button.
 // Cancelling redirects back to Home with an ?ok= or ?error= message; while the
@@ -10,7 +11,7 @@ import { money, timeET } from '../../lib/utils/format';
 // orders - orders(entry.id, { pending: true })
 export default function PendingOrdersCard({ orders }) {
   return (
-    <section className="card" aria-labelledby="home-pending-title">
+    <Glass as="section" className="card" aria-labelledby="home-pending-title">
       <div className="card-head">
         <h2 id="home-pending-title">Pending orders</h2>
         <span className="muted small">{marketOpen() ? 'Fill within a minute' : 'Fill at the open'}</span>
@@ -43,6 +44,6 @@ export default function PendingOrdersCard({ orders }) {
           );
         })}
       </ul>
-    </section>
+    </Glass>
   );
 }

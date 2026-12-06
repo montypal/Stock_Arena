@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { tierInfo } from '../../lib/trading/game';
+import Glass from '../liquid-glass/Glass';
 
 // Which league the screen is trading in. Only worth showing when the player
 // joined more than one tier this week. `extra` carries the other query the
 // screen is already using (search, sort) so switching tier keeps it.
 export default function TierPicker({ entries, tier, path, extra = '' }) {
   return (
-    <nav className="card trade-tiers" aria-label="Trading in">
+    <Glass as="nav" className="card trade-tiers" aria-label="Trading in">
       <p className="eyebrow">Trading in</p>
       <div className="trade-tiers-row">
         {entries.map((e) => {
@@ -25,6 +26,6 @@ export default function TierPicker({ entries, tier, path, extra = '' }) {
           );
         })}
       </div>
-    </nav>
+    </Glass>
   );
 }

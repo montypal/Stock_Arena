@@ -10,6 +10,7 @@ import SortSelect from '../../../components/trade/SortSelect';
 import StockList from '../../../components/trade/StockList';
 import TierPicker from '../../../components/trade/TierPicker';
 import WalletStrip from '../../../components/trade/WalletStrip';
+import Glass from '../../../components/liquid-glass/Glass';
 
 export default async function TradePage({ searchParams }) {
   const sp = await searchParams;
@@ -66,7 +67,7 @@ export default async function TradePage({ searchParams }) {
           <Link href="/league">See the Battles tab</Link>.
         </p>
       ) : null}
-      <Suspense key={`${q}:${sort}:${selectedTier ?? ''}`} fallback={<section className="card flush" aria-label="Loading stocks" aria-busy="true" />}>
+      <Suspense key={`${q}:${sort}:${selectedTier ?? ''}`} fallback={<Glass as="section" className="card flush" aria-label="Loading stocks" aria-busy="true" />}>
         <StockResults q={q} sort={sort} tier={selectedTier} owned={owned} />
       </Suspense>
       <p className="fineprint">
@@ -80,7 +81,7 @@ export default async function TradePage({ searchParams }) {
 async function StockResults({ q, sort, tier, owned }) {
   const list = await stocks(q, sort);
   return (
-    <section className="card flush trade-board" aria-label="Stocks">
+    <Glass as="section" className="card flush trade-board" aria-label="Stocks">
       {list.length === 0 ? (
         <p className="empty trade-empty">
           {q ? (
@@ -95,6 +96,6 @@ async function StockResults({ q, sort, tier, owned }) {
       ) : (
         <StockList stocks={list} tier={tier} owned={owned} />
       )}
-    </section>
+    </Glass>
   );
 }

@@ -1,4 +1,5 @@
 import { money, pct, shareCount, signedMoney, tone } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // achievementCash is optional: the league cash weekly achievements have paid
 // into this entry so far. The spec lists it as part of the portfolio, and it
@@ -11,7 +12,7 @@ export default function PortfolioSummary({ entry, rows, summary, achievementCash
   const stocks = rows;
 
   return (
-    <section className="card portfolio-summary">
+    <Glass as="section" className="card portfolio-summary">
       <header className="card-head">
         <h2>Your portfolio</h2>
       </header>
@@ -69,6 +70,6 @@ export default function PortfolioSummary({ entry, rows, summary, achievementCash
           </ul>
         )}
       </footer>
-    </section>
+    </Glass>
   );
 }

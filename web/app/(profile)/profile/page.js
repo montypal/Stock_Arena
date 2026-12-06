@@ -10,6 +10,7 @@ import { Flash, PageHead } from '../../../components/layout/ui';
 import SubmitButton from '../../../components/layout/SubmitButton';
 import CoinsCard from '../../../components/profile/CoinsCard';
 import ForgetDevice from '../../../components/auth/ForgetDevice';
+import Glass from '../../../components/liquid-glass/Glass';
 
 // How a league week actually runs. Every line here is a rule the code
 // enforces -- the card this feeds used to claim a Friday 4:00 PM trading
@@ -57,7 +58,7 @@ export default async function ProfilePage({ searchParams }) {
           {/* The career board itself lives on Progress; this is the summary,
               built from the same catalogue and the same paid rows, so the two
               screens can never disagree. */}
-          <section className="card acct-ach-card">
+          <Glass as="section" className="card acct-ach-card">
             <div className="card-head">
               <h2>Career achievements</h2>
               <span className="caption">
@@ -84,12 +85,12 @@ export default async function ProfilePage({ searchParams }) {
                 </li>
               ))}
             </ul>
-            <Link href="/progress" className="btn small outline">
+            <Glass as={Link} href="/progress" className="btn small outline">
               See how each one is earned
-            </Link>
-          </section>
+            </Glass>
+          </Glass>
 
-          <section className="card acct-history-card">
+          <Glass as="section" className="card acct-history-card">
             <div className="card-head">
               <h2>Past leagues</h2>
               {history.length ? (
@@ -128,7 +129,7 @@ export default async function ProfilePage({ searchParams }) {
                 })}
               </ul>
             )}
-          </section>
+          </Glass>
         </div>
 
         <div className="col acct-profile-side">
@@ -152,7 +153,7 @@ export default async function ProfilePage({ searchParams }) {
           {/* Buddies are bought with coins, never league cash. The catalogue in
               lib/rewards/buddies.js holds one entry per character whose model is
               actually in the repo, so this list is never padded out. */}
-          <section className="card buddy-shop">
+          <Glass as="section" className="card buddy-shop">
             <div className="card-head">
               <h2>Your buddy</h2>
               <span className="caption">
@@ -205,7 +206,7 @@ export default async function ProfilePage({ searchParams }) {
               More buddies arrive with their models — a character is listed here once its model is
               in the game.
             </p>
-          </section>
+          </Glass>
 
           {/* A live-portfolio card used to sit here, fed from pastEntries()
               and gated on entry.trading_open. pastEntries() only returns
@@ -213,7 +214,7 @@ export default async function ProfilePage({ searchParams }) {
               never rendered -- it just cost two queries a visit. The live
               portfolio is on Home and Battles. */}
 
-          <section className="card acct-notifs-card">
+          <Glass as="section" className="card acct-notifs-card">
             <div className="card-head">
               <h2>How the week works</h2>
             </div>
@@ -227,7 +228,7 @@ export default async function ProfilePage({ searchParams }) {
                 </li>
               ))}
             </ul>
-          </section>
+          </Glass>
 
           {/* Device sign-in while there's no login page: a plain log out would
               sign this device straight back in on the landing page, so this

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Icon from '../layout/icons';
 import SubmitButton from '../layout/SubmitButton';
 import { enterWithDevice, resumeDevice } from '../../lib/actions';
+import Glass from '../liquid-glass/Glass';
 
 // TEMPORARY sign-in while the login page is removed for testing (9/17/26).
 // Each browser keeps a random device id in localStorage. A known device is
@@ -54,16 +55,16 @@ export default function DeviceEntry() {
 
   if (phase === 'checking') {
     return (
-      <section id="join" className="card device-entry" aria-live="polite">
+      <Glass as="section" id="join" className="card device-entry" aria-live="polite">
         <p className="muted">
           <span className="btn-spinner inline" aria-hidden="true" /> Checking this device…
         </p>
-      </section>
+      </Glass>
     );
   }
 
   return (
-    <section id="join" className="card device-entry">
+    <Glass as="section" id="join" className="card device-entry">
       <div className="card-head">
         <h2>Pick your player name</h2>
       </div>
@@ -104,6 +105,6 @@ export default function DeviceEntry() {
           Enter the arena
         </SubmitButton>
       </form>
-    </section>
+    </Glass>
   );
 }

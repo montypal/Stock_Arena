@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { tierInfo } from '../../lib/trading/game';
 import { signedMoney, tone } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 const TOP = 5;
 
@@ -29,7 +30,7 @@ export default function RoomSnapshot({ entry, board, canStillFill }) {
   }
 
   return (
-    <section className="card" aria-labelledby="home-room-title">
+    <Glass as="section" className="card" aria-labelledby="home-room-title">
       <div className="card-head">
         <div className="home-room-title">
           <h2 id="home-room-title">Your room</h2>
@@ -37,9 +38,9 @@ export default function RoomSnapshot({ entry, board, canStillFill }) {
             {info?.label ?? 'League'} · Room {entry.room_number} · {count} {count === 1 ? 'player' : 'players'}
           </p>
         </div>
-        <Link href="/league" className="btn small outline">
+        <Glass as={Link} href="/league" className="btn small outline">
           Full leaderboard
-        </Link>
+        </Glass>
       </div>
 
       <ol className="board">
@@ -52,7 +53,7 @@ export default function RoomSnapshot({ entry, board, canStillFill }) {
       </ol>
 
       {alone ? <p className="empty">{alone}</p> : null}
-    </section>
+    </Glass>
   );
 }
 

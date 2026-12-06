@@ -178,11 +178,13 @@ h2 {
 /* ================================================ animated mesh background */
 /* Two oversized layers of soft green colour fields on near-black. The first
    slowly drifts and turns; the second turns the other way while fading in
-   and out, so the mix of colours keeps changing without an obvious loop. */
+   and out, so the mix of colours keeps changing without an obvious loop.
+   These are real elements, not body pseudo-elements: the liquid-glass engine
+   paints the page into a texture to refract it, and it skips ::before/::after,
+   so a pseudo-element backdrop would leave the glass bending flat black. */
 
-body::before,
-body::after {
-  content: '';
+.mesh-a,
+.mesh-b {
   position: fixed;
   inset: -35vmax;
   z-index: -1;
@@ -190,7 +192,7 @@ body::after {
   will-change: transform, opacity;
 }
 
-body::before {
+.mesh-a {
   background:
     radial-gradient(44% 54% at 16% 18%, rgba(22, 163, 74, 0.78), transparent 70%),
     radial-gradient(40% 48% at 84% 14%, rgba(5, 150, 105, 0.62), transparent 70%),
@@ -201,7 +203,7 @@ body::before {
   animation: mesh-a 44s ease-in-out infinite alternate;
 }
 
-body::after {
+.mesh-b {
   background:
     radial-gradient(40% 46% at 30% 62%, rgba(132, 204, 22, 0.24), transparent 70%),
     radial-gradient(44% 50% at 76% 36%, rgba(6, 95, 70, 0.55), transparent 72%),
@@ -289,6 +291,21 @@ body::after {
   pointer-events: none;
 }
 
+/* Real liquid glass (components/liquid-glass) draws its own rim, light and
+   shadow on its canvas and strips the host's fill once it is ready. The CSS
+   rim would then sit on top of it as a second line, so it stands down. */
+[data-glass-host]::before {
+  display: none;
+}
+/* .btn clips its own pointer-glow and spinner. That same clip cuts the glass
+   canvas, which sits exactly on the button's box, so glass buttons let it out. */
+[data-glass-host].btn {
+  overflow: visible;
+}
+/* The pointer glow is the CSS stand-in for light the real glass now draws. */
+[data-glass-host].btn::after {
+  display: none;
+}
 /* Rim colour variants for glass containers: emphasis and state cues.
    Glass has no border, so screens tint the light rim instead. */
 .rim-accent {
@@ -1932,8 +1949,8 @@ input:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after,
+  .mesh-a,
+  .mesh-b,
   .live-dot {
     animation: none;
   }
