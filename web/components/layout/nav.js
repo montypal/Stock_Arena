@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './icons';
+import Glass from '../liquid-glass/Glass';
 
 const TABS = [
   { href: '/', label: 'Home', icon: 'home', match: ['/'] },
@@ -49,8 +50,11 @@ export default function NavBar() {
   }, [display]);
 
   return (
-    <nav
+    <Glass
+      as="nav"
       className="tabbar"
+      tint={0.6}
+      blur={18}
       aria-label="Main"
       data-moving={moving ? 'true' : 'false'}
       data-has-active={display >= 0 ? 'true' : 'false'}
@@ -74,6 +78,6 @@ export default function NavBar() {
           );
         })}
       </div>
-    </nav>
+    </Glass>
   );
 }

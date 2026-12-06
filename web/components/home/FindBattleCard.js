@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from '../layout/icons';
 import { weekLabel, weekRange } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // Points the player at the Battles tab when they can join a league: either
 // they have never joined one, or their latest league is behind the week that
@@ -24,16 +25,16 @@ export default function FindBattleCard({ week, entry }) {
   }
 
   return (
-    <section className="card rim-accent home-cta" aria-labelledby="home-cta-title">
+    <Glass as="section" className="card rim-accent home-cta" aria-labelledby="home-cta-title">
       <div className="card-head">
         <h2 id="home-cta-title">{title}</h2>
         <span className="pill blue">Week of {weekLabel(week)}</span>
       </div>
       <p className="muted">{body}</p>
-      <Link href="/league" className="btn primary block">
+      <Glass as={Link} href="/league" className="btn primary block" tintColor="#2ee06f" tint={0.72}>
         <Icon name="battles" size={20} strokeWidth={2} />
         Find a battle
-      </Link>
-    </section>
+      </Glass>
+    </Glass>
   );
 }

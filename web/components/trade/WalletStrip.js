@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { money, pct, shareCount, signedMoney, tone } from '../../lib/utils/format';
 import { tierInfo } from '../../lib/trading/game';
+import Glass from '../liquid-glass/Glass';
 
 // The player's money in one league, at the top of /trade: what's left to
 // spend, what the portfolio is worth, profit, and every stock they own.
@@ -12,7 +13,7 @@ export default function WalletStrip({ entry, rows, summary }) {
   const t = tone(summary.profit);
 
   return (
-    <section className="card trade-wallet" aria-label="Your money in this league">
+    <Glass as="section" className="card trade-wallet" aria-label="Your money in this league">
       <div className="card-head">
         <h2>Your money</h2>
         {info ? <span className="pill">{info.short} league</span> : null}
@@ -67,6 +68,6 @@ export default function WalletStrip({ entry, rows, summary }) {
           })}
         </ul>
       )}
-    </section>
+    </Glass>
   );
 }

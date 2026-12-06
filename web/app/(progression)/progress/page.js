@@ -7,6 +7,7 @@ import { ordinal } from '../../../lib/utils/format';
 import { PageHead, ProgressBar, StatTile } from '../../../components/layout/ui';
 import CoinsCard from '../../../components/profile/CoinsCard';
 import AchievementCard from '../../../components/rewards/AchievementCard';
+import Glass from '../../../components/liquid-glass/Glass';
 
 // pastEntries() returns at most this many settled leagues.
 const HISTORY_LIMIT = 20;
@@ -56,7 +57,7 @@ export default async function ProgressPage() {
         <div className="col">
           <CoinsCard coins={user.coins} label="Coins balance" />
 
-          <section className="card">
+          <Glass as="section" className="card">
             <div className="card-head">
               <h2>Where they came from</h2>
               <span className="caption">All time</span>
@@ -99,7 +100,7 @@ export default async function ProgressPage() {
                 ) : null}
               </ul>
             )}
-          </section>
+          </Glass>
         </div>
 
         <div className="col">
@@ -109,7 +110,7 @@ export default async function ProgressPage() {
             <StatTile icon="bars" value={podiums} label="Podiums" tone="flame" />
           </div>
 
-          <section className="card">
+          <Glass as="section" className="card">
             <div className="card-head">
               <h2>Career</h2>
               <span className="caption">Finished leagues</span>
@@ -144,7 +145,7 @@ export default async function ProgressPage() {
                 </p>
               </>
             )}
-          </section>
+          </Glass>
         </div>
       </div>
 
@@ -158,7 +159,7 @@ export default async function ProgressPage() {
           </p>
         </header>
 
-        <section className="card acct-board-sum rim-gold">
+        <Glass as="section" className="card acct-board-sum rim-gold">
           <div className="card-head">
             <h2>Unlocked</h2>
             <span className="caption">
@@ -179,7 +180,7 @@ export default async function ProgressPage() {
               waits on {blocked[0].waiting}.
             </p>
           ) : null}
-        </section>
+        </Glass>
 
         <ul className="acct-board">
           {board.map((a) => (

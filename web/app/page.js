@@ -23,6 +23,7 @@ import FindBattleCard from '../components/home/FindBattleCard';
 import HoldingsCard from '../components/home/HoldingsCard';
 import PortfolioSummary from '../components/home/PortfolioSummary';
 import RoomSnapshot from '../components/home/RoomSnapshot';
+import Glass from '../components/liquid-glass/Glass';
 
 // Home. Signed out: the landing page. Signed in: this week's league at a
 // glance -- standing, stocks, portfolio summary, career record, and the room.
@@ -55,7 +56,7 @@ export default async function Home({ searchParams }) {
             <FindBattleCard week={week} entry={null} />
           </div>
           <aside className="col" aria-label="Your record and room">
-            <Suspense fallback={<section className="card" aria-label="Loading stats" aria-busy="true" />}>
+            <Suspense fallback={<Glass as="section" className="card" aria-label="Loading stats" aria-busy="true" />}>
               <CareerStats userId={user.id} />
             </Suspense>
           </aside>
@@ -88,7 +89,7 @@ export default async function Home({ searchParams }) {
       />
       <Flash sp={sp} />
       {showSwitcher ? (
-        <div className="card home-tier-switcher" style={{ marginBottom: 16 }}>
+        <Glass as="div" className="card home-tier-switcher" style={{ marginBottom: 16 }}>
           <p className="eyebrow" style={{ marginBottom: 8 }}>
             Your leagues this week
           </p>
@@ -114,7 +115,7 @@ export default async function Home({ searchParams }) {
                 ))
               : null}
           </div>
-        </div>
+        </Glass>
       ) : null}
       <Suspense
         fallback={

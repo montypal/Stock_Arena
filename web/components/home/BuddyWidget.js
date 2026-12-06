@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { money, ordinal, pct, signedMoney, tone } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // R3F cannot server-render, so the canvas is browser-only -- the same
 // next/dynamic pattern the header uses for its runner.
@@ -109,14 +110,14 @@ export default function BuddyWidget({ name, species, model, clips, mood = 'idle'
       </button>
 
       {open ? (
-        <section className="card buddy-panel" id={panelId} role="dialog" aria-label={`${name}'s stats`}>
+        <Glass as="section" className="card buddy-panel" id={panelId} role="dialog" aria-label={`${name}'s stats`}>
           <div className="card-head">
             <h2>
               {name} <span className="caption">{species}</span>
             </h2>
-            <button type="button" className="btn ghost small" onClick={() => setOpen(false)}>
+            <Glass as="button" type="button" className="btn ghost small" onClick={() => setOpen(false)}>
               Close
-            </button>
+            </Glass>
           </div>
           {/* The head stays put and the stats scroll under it, so Close is
               always reachable and the glass rim never scrolls away. */}
@@ -128,9 +129,9 @@ export default function BuddyWidget({ name, species, model, clips, mood = 'idle'
                 <p className="empty">
                   You haven&apos;t joined a league this week, so there&apos;s nothing to show yet.
                 </p>
-                <Link href="/league" className="btn primary block">
+                <Glass as={Link} href="/league" className="btn primary block" tintColor="#2ee06f" tint={0.72}>
                   Join a league
-                </Link>
+                </Glass>
               </>
             ) : (
               <>
@@ -227,7 +228,7 @@ export default function BuddyWidget({ name, species, model, clips, mood = 'idle'
               </>
             )}
           </div>
-        </section>
+        </Glass>
       ) : null}
     </div>
   );

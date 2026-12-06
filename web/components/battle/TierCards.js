@@ -3,6 +3,7 @@ import SubmitButton from '../layout/SubmitButton';
 import { join } from '../../lib/actions';
 import { ROOM_CAPACITY, TIERS, WIN_COINS } from '../../lib/trading/game';
 import { money, weekLabel, weekRange } from '../../lib/utils/format';
+import Glass from '../liquid-glass/Glass';
 
 // The three weekly leagues a player can join, one glass card per tier.
 //
@@ -26,7 +27,7 @@ export default function TierCards({ week, live, level = 2, tiers, joinedTiers })
         const start = money(t.tier).replace(/\.00$/, '');
         const isJoined = joined?.has(t.tier);
         return (
-          <article key={t.tier} className="card battle-tier" aria-disabled={isJoined || undefined}>
+          <Glass as="article" key={t.tier} className="card battle-tier" aria-disabled={isJoined || undefined}>
             <div className="battle-tier-top">
               <span className="battle-medal" aria-hidden="true">
                 {t.medal}
@@ -95,7 +96,7 @@ export default function TierCards({ week, live, level = 2, tiers, joinedTiers })
                 </SubmitButton>
               </form>
             )}
-          </article>
+          </Glass>
         );
       })}
     </div>

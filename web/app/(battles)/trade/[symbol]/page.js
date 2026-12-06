@@ -10,6 +10,7 @@ import { Flash } from '../../../../components/layout/ui';
 import TierPicker from '../../../../components/trade/TierPicker';
 import TradeControls from '../../../../components/trade/TradeControls';
 import { changeTone, dayChange } from '../../../../components/trade/change';
+import Glass from '../../../../components/liquid-glass/Glass';
 
 export default async function StockPage({ params, searchParams }) {
   const [{ symbol: raw }, sp] = await Promise.all([params, searchParams]);
@@ -47,10 +48,10 @@ export default async function StockPage({ params, searchParams }) {
   return (
     <main className="trade-detail">
       <AutoRefresh seconds={30} />
-      <Link href={entry ? `/trade?tier=${entry.tier}` : '/trade'} className="btn small outline trade-back">
+      <Glass as={Link} href={entry ? `/trade?tier=${entry.tier}` : '/trade'} className="btn small outline trade-back">
         <Icon name="back" size={16} strokeWidth={2.2} />
         All stocks
-      </Link>
+      </Glass>
 
       {entries.length > 1 ? (
         <TierPicker entries={entries} tier={entry?.tier} path={`/trade/${symbol}`} />
@@ -59,7 +60,7 @@ export default async function StockPage({ params, searchParams }) {
       <Flash sp={sp} />
 
       {/* One ticket: the price, the money, the position, and the buttons. */}
-      <section className="hero-card trade-ticket">
+      <Glass as="section" className="hero-card trade-ticket">
         <div className="trade-ticket-id">
           <p className="eyebrow">{s.symbol}</p>
           <h1>{s.name}</h1>
@@ -126,16 +127,16 @@ export default async function StockPage({ params, searchParams }) {
             )}
           </p>
         )}
-      </section>
+      </Glass>
 
       {s.description || s.industry ? (
-        <section className="card trade-about">
+        <Glass as="section" className="card trade-about">
           <div className="card-head">
             <h2>About {s.symbol}</h2>
             {s.industry ? <span className="pill">{s.industry}</span> : null}
           </div>
           {s.description ? <p className="small muted trade-desc">{s.description}</p> : null}
-        </section>
+        </Glass>
       ) : null}
 
       <p className="fineprint">

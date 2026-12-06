@@ -1,6 +1,7 @@
 import Icon from '../layout/icons';
 import DeviceEntry from '../auth/DeviceEntry';
 import { TIERS } from '../../lib/trading/game';
+import Glass from '../liquid-glass/Glass';
 
 // Signed-out home: what StockArena is, one way in, and the three steps of a
 // league week. There is no login or sign-up page while testing: the way in is
@@ -45,10 +46,10 @@ export default function Landing({ open }) {
           leaderboard.
         </p>
 
-        <a href="#join" className="btn primary xl home-drop">
+        <Glass as="a" href="#join" className="btn primary xl home-drop" tintColor="#2ee06f" tint={0.72}>
           <Icon name="zap" size={20} strokeWidth={2.2} />
           Drop in
-        </a>
+        </Glass>
         <p className="home-note">No password needed while we&apos;re testing.</p>
       </section>
 
@@ -62,7 +63,7 @@ export default function Landing({ open }) {
         </h2>
         <ol className="home-steps">
           {steps.map((s, i) => (
-            <li key={s.title} className="card home-step">
+            <Glass as="li" key={s.title} className="card home-step">
               <div className="home-step-top">
                 <span className="home-step-icon">
                   <Icon name={s.icon} size={22} strokeWidth={2} />
@@ -71,7 +72,7 @@ export default function Landing({ open }) {
               </div>
               <h3>{s.title}</h3>
               <p className="muted small">{s.body}</p>
-            </li>
+            </Glass>
           ))}
         </ol>
       </section>

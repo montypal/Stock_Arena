@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Glass from '../liquid-glass/Glass';
 
 export const STAGES = [
   'header-mounted',
@@ -148,9 +149,9 @@ export default function RunnerAlert() {
                 : 'Loading the Mixamo run…'}
           </span>
           <span className="runner-alert-actions">
-            <button type="button" className="btn outline small" onClick={copyDiag}>
+            <Glass as="button" type="button" className="btn outline small" onClick={copyDiag}>
               {copied ? 'Copied' : 'Copy report'}
-            </button>
+            </Glass>
             <button
               type="button"
               className="runner-alert-x"

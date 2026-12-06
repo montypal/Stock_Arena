@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Icon from './icons';
+import Glass from '../liquid-glass/Glass';
 
 const HeaderRunner = dynamic(() => import('./HeaderRunner'), { ssr: false, loading: () => null });
 
@@ -15,7 +16,7 @@ export default function AppHeader({ coins }) {
   const signedIn = coins !== null && coins !== undefined;
 
   return (
-    <header className="app-header">
+    <Glass as="header" className="app-header" tint={0.6} blur={18}>
       <div className="app-header-inner">
         <Link href="/" className="brand" aria-label="StockArena home">
           <span className="brand-tile">
@@ -33,12 +34,12 @@ export default function AppHeader({ coins }) {
             {Number(coins).toLocaleString()}
           </Link>
         ) : path === '/' ? (
-          <a href="#join" className="btn outline small">
+          <Glass as="a" href="#join" className="btn outline small">
             <Icon name="zap" size={16} strokeWidth={2.2} />
             Drop in
-          </a>
+          </Glass>
         ) : null}
       </div>
-    </header>
+    </Glass>
   );
 }
